@@ -1,0 +1,48 @@
+# Core Framework
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+
+# Vector Database
+qdrant-client
+
+# Embeddings
+sentence-transformers
+openai
+
+# Document Processing
+pypdf
+python-docx
+markdown
+pillow
+unstructured
+
+# Sparse Retrieval
+rank-bm25
+
+# LLM Integration
+ollama
+
+# Database
+aiosqlite
+sqlalchemy
+
+# Monitoring & Utilities
+prometheus-client
+python-dotenv
+httpx
+tenacity
+numpy
+tqdm
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
+httpx
+
+# Image processing for multimodal
+transformers
+torch

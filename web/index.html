@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Assistant - Document Intelligence</title>
+    <meta name="description" content="AI-powered document search and question answering system">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">RAG Assistant</span>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn" title="New Chat">
+                    <span>+</span>
+                </button>
+            </div>
+
+            <!-- Chat History -->
+            <div class="sidebar-section">
+                <h3 class="section-title">💬 Recent Chats</h3>
+                <div id="chat-history-list" class="chat-history-list">
+                    <div class="empty-history">No conversations yet</div>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="sidebar-section">
+                <h3 class="section-title">
+                    📁 Documents
+                    <span class="badge" id="docs-count">0</span>
+                </h3>
+                <div id="docs-list" class="docs-list">
+                    <div class="empty-docs">No documents uploaded</div>
+                </div>
+                <button class="upload-btn" id="upload-btn">
+                    <span>⬆️</span> Upload Document
+                </button>
+            </div>
+
+            <!-- System Status -->
+            <div class="sidebar-footer">
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="chat-title">
+                    <h1>Document Intelligence</h1>
+                    <p class="chat-subtitle">Ask questions about your uploaded documents</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="clear-chat-btn" title="Clear Chat">
+                        🗑️
+                    </button>
+                    <button class="icon-btn" id="settings-btn" title="Settings">
+                        ⚙️
+                    </button>
+                </div>
+            </header>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messages-container">
+                <!-- Welcome Message -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-icon">🔍</div>
+                    <h2>Welcome to RAG Assistant</h2>
+                    <p>Upload documents and ask questions to get AI-powered answers with source citations.</p>
+
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" id="quick-upload">
+                            <span class="qa-icon">📄</span>
+                            <span class="qa-text">Upload a Document</span>
+                        </button>
+                        <button class="quick-action-btn example-btn"
+                            data-q="Summarize the main points of all documents">
+                            <span class="qa-icon">📝</span>
+                            <span class="qa-text">Summarize Documents</span>
+                        </button>
+                        <button class="quick-action-btn example-btn" data-q="What are the key topics covered?">
+                            <span class="qa-icon">🎯</span>
+                            <span class="qa-text">Find Key Topics</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages will be inserted here -->
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span class="typing-text">AI is thinking...</span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea id="query-input" class="chat-input" placeholder="Ask a question about your documents..."
+                        rows="1" autocomplete="off"></textarea>
+                    <button class="send-btn" id="send-btn" title="Send message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Press Enter to send, Shift+Enter for new line</p>
+            </div>
+        </main>
+
+        <!-- Upload Modal -->
+        <div id="upload-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📤 Upload Document</h2>
+                    <button class="modal-close" id="close-upload-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-icon">📁</div>
+                        <p class="drop-text">Drag & drop your file here</p>
+                        <p class="drop-subtext">or click to browse</p>
+                        <p class="drop-formats">Supported: PDF, TXT, MD, PY, JS, TS, Java, C++</p>
+                        <input type="file" id="file-input" hidden
+                            accept=".pdf,.txt,.md,.py,.js,.ts,.java,.cpp,.c,.h,.json,.yaml,.yml">
+                    </div>
+                    <div id="upload-progress" class="upload-progress hidden">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text" id="progress-text">Uploading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
